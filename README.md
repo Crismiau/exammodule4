@@ -117,6 +117,27 @@ If it doesn't load, check that the server is running and there are no errors in 
 
 ---
 
+
+## 🧪 API Testing with Postman
+
+You can use [Postman](https://www.postman.com/) to test all API endpoints easily:
+
+1. Download and install Postman.
+2. Start your Node.js server (`npm start` or `node server.js`).
+3. Create a new request in Postman and set the method (GET, POST, PUT, DELETE).
+4. Use the following example endpoints:
+   - `GET    http://localhost:3000/pacientes` (list patients)
+   - `POST   http://localhost:3000/pacientes` (add patient, body: JSON)
+   - `PUT    http://localhost:3000/pacientes/1` (update patient with id 1, body: JSON)
+   - `DELETE http://localhost:3000/pacientes/1` (delete patient with id 1)
+   - ...and similar for `/medicos`, `/especialidades`, `/citas`, `/reporte-citas`
+5. For POST and PUT, set the body to `raw` and select `JSON` format.
+6. Click "Send" and see the response.
+
+This is a great way to test your backend without using the web interface.
+
+---
+
 ## 🖥️ Features
 - CRUD for patients, doctors, specialties, and appointments
 - Complex appointment query with JOINs
