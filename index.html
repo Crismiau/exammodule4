@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Pacientes</title>
+    <link rel="stylesheet" href="style.css">    
+</head>
+<body>
+
+    <h1>Pacientes</h1>
+    <button onclick="cargarPacientes()">Ver pacientes</button>
+    <table border="1">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla_pacientes"></tbody>
+    </table>
+
+    <h2>Agregar paciente</h2>
+    <input id="nombre_paciente" placeholder="Nombre  paciente">
+    <input id="correo" placeholder="Correo paciente">
+    <button onclick="crearPacientes()">Agregar paciente</button>
+
+    <h1>Especialidades</h1>
+    <button onclick="cargarEspecialidades()">Ver especialidades</button>
+    <table border="1">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla_especialidades"></tbody>
+    </table>
+
+    <h2>Agregar especialidad</h2>
+    <input id="nombre_especialidad" placeholder="Nombre de la especialidad">
+    <button onclick="crearEspecialidad()">Agregar especialidad</button>
+
+    <h1>Médicos</h1>
+    <button onclick="cargarMedicos()">Ver médicos</button>
+    <table border="1">
+        <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla_medicos"></tbody>
+    </table>
+
+    <h2>Agregar médico</h2>
+    <input id="nombre_medico" placeholder="Nombre del médico">
+    <input id="correo_medico" placeholder="Correo del médico">
+    <button onclick="crearMedico()">Agregar médico</button>
+
+    <h1>Citas</h1>
+    <button onclick="cargarCitas()">Ver citas</button>
+    <table border="1">
+        <thead>
+            <tr><th>ID</th><th>ID Paciente</th><th>ID Médico</th><th>Fecha</th><th>Motivo</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla_citas"></tbody>
+    </table>
+
+    <h2>Agregar cita</h2>
+    <input id="id_paciente_cita" placeholder="ID Paciente">
+    <input id="id_medico_cita" placeholder="ID Médico">
+    <input id="fecha_cita" placeholder="Fecha (YYYY-MM-DD)">
+    <input id="motivo_cita" placeholder="Motivo">
+    <button onclick="crearCita()">Agregar cita</button>
+
+
+<script>
+    const API = "http://localhost:3000"
+
+    // PACIENTES
+    async function cargarPacientes() {
+        try {
+            const res = await fetch(`${API}/pacientes`);
+            const data = await res.json();
+            const tabla = document.getElementById('tabla_pacientes');
+            tabla.innerHTML = '';
+            data.forEach(paciente => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${paciente.id_paciente}</td><td>${paciente.nombre_paciente}</td><td>${paciente.correo}</td>
+                <td>
+                    <button onclick="eliminarPaciente(${paciente.id_paciente})">Eliminar</button>
+                    <button onclick="editarPaciente(${paciente.id_paciente}, '${paciente.nombre_paciente}', '${paciente.correo}')">Editar</button>
+                </td>`;
+                tabla.appendChild(tr);
+            });
+        } catch (error) {
+            console.log("ocurrio un error xd", error)
+        }
+    }
+
+    async function crearPacientes() {
+        const nombre_paciente = document.getElementById('nombre_paciente').value;
+        const correo = document.getElementById('correo').value;
+        try {
+            const res = await fetch(`${API}/pacientes`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ nombre_paciente, correo })
+            });
+            const data = await res.json();
+            alert(data.mensaje || data.message);
+            cargarPacientes();
+        } catch (error) {
+            console.log("Ocurrio un error", error)
+        }
+    }
+
+    async function eliminarPaciente(id_paciente) {
+        if (!confirm('¿sguro que quieres eliminar este paciente')) return;
+        await fetch(`${API}/pacientes/${id_paciente}`, { method: 'DELETE' });
+        cargarPacientes();
+    }
+
+    function editarPaciente(id, nombre, correo) {
+        const nuevoNombre = prompt('Nuevo nombre:', nombre);
+        const nuevoCorreo = prompt('Nuevo correo:', correo);
+        if (nuevoNombre && nuevoCorreo) {
+            fetch(`${API}/pacientes/${id}`, {
+                method: 'PUT',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ nombre_paciente: nuevoNombre, correo: nuevoCorreo })
+            }).then(() => cargarPacientes());
+        }
+    }
+
+    // ESPECIALIDADES
+    async function cargarEspecialidades() {
+        try {
+            const res = await fetch(`${API}/especialidades`);
+            const data = await res.json();
+            const tabla = document.getElementById('tabla_especialidades');
+            tabla.innerHTML = '';
+            data.forEach(esp => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${esp.id}</td><td>${esp.nombre_especialidad}</td>
+                <td>
+                    <button onclick="eliminarEspecialidad(${esp.id})">Eliminar</button>
+                    <button onclick="editarEspecialidad(${esp.id}, '${esp.nombre_especialidad}')">Editar</button>
+                </td>`;
+                tabla.appendChild(tr);
+            });
+        } catch (error) { console.log(error); }
+    }
+
+    async function crearEspecialidad() {
+        const nombre_especialidad = document.getElementById('nombre_especialidad').value;
+        await fetch(`${API}/especialidades`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ nombre_especialidad })
+        });
+        cargarEspecialidades();
+    }
+
+    async function eliminarEspecialidad(id) {
+        if (!confirm('¿Seguro que deseas eliminar esta especialidad?')) return;
+        await fetch(`${API}/especialidades/${id}`, { method: 'DELETE' });
+        cargarEspecialidades();
+    }
+
+    function editarEspecialidad(id, nombre) {
+        const nuevoNombre = prompt('Nuevo nombre:', nombre);
+        if (nuevoNombre) {
+            fetch(`${API}/especialidades/${id}`, {
+                method: 'PUT',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ nombre_especialidad: nuevoNombre })
+            }).then(() => cargarEspecialidades());
+        }
+    }
+
+    // MEDICOS
+    async function cargarMedicos() {
+        try {
+            const res = await fetch(`${API}/medicos`);
+            const data = await res.json();
+            const tabla = document.getElementById('tabla_medicos');
+            tabla.innerHTML = '';
+            data.forEach(medico => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${medico.id}</td><td>${medico.nombre_medico}</td><td>${medico.correo}</td>
+                <td>
+                    <button onclick="eliminarMedico(${medico.id})">Eliminar</button>
+                    <button onclick="editarMedico(${medico.id}, '${medico.nombre_medico}', '${medico.correo}')">Editar</button>
+                </td>`;
+                tabla.appendChild(tr);
+            });
+        } catch (error) { console.log(error); }
+    }
+
+    async function crearMedico() {
+        const nombre_medico = document.getElementById('nombre_medico').value;
+        const correo = document.getElementById('correo_medico').value;
+        await fetch(`${API}/medicos`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ nombre_medico, correo })
+        });
+        cargarMedicos();
+    }
+
+    async function eliminarMedico(id) {
+        if (!confirm('¿Seguro que deseas eliminar este médico?')) return;
+        await fetch(`${API}/medicos/${id}`, { method: 'DELETE' });
+        cargarMedicos();
+    }
+
+    function editarMedico(id, nombre, correo) {
+        const nuevoNombre = prompt('Nuevo nombre:', nombre);
+        const nuevoCorreo = prompt('Nuevo correo:', correo);
+        if (nuevoNombre && nuevoCorreo) {
+            fetch(`${API}/medicos/${id}`, {
+                method: 'PUT',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ nombre_medico: nuevoNombre, correo: nuevoCorreo })
+            }).then(() => cargarMedicos());
+        }
+    }
+
+    // CITAS
+    async function cargarCitas() {
+        try {
+            const res = await fetch(`${API}/citas`);
+            const data = await res.json();
+            const tabla = document.getElementById('tabla_citas');
+            tabla.innerHTML = '';
+            data.forEach(cita => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${cita.id}</td><td>${cita.id_paciente}</td><td>${cita.id_medico}</td><td>${cita.fecha}</td><td>${cita.motivo}</td>
+                <td>
+                    <button onclick="eliminarCita(${cita.id})">Eliminar</button>
+                    <button onclick="editarCita(${cita.id}, ${cita.id_paciente}, ${cita.id_medico}, '${cita.fecha}', '${cita.motivo}')">Editar</button>
+                </td>`;
+                tabla.appendChild(tr);
+            });
+        } catch (error) { console.log(error); }
+    }
+
+    async function crearCita() {
+        const id_paciente = document.getElementById('id_paciente_cita').value;
+        const id_medico = document.getElementById('id_medico_cita').value;
+        const fecha = document.getElementById('fecha_cita').value;
+        const motivo = document.getElementById('motivo_cita').value;
+        await fetch(`${API}/citas`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ id_paciente, id_medico, fecha, motivo })
+        });
+        cargarCitas();
+    }
+
+    async function eliminarCita(id) {
+        if (!confirm('¿Seguro que deseas eliminar esta cita?')) return;
+        await fetch(`${API}/citas/${id}`, { method: 'DELETE' });
+        cargarCitas();
+    }
+
+    function editarCita(id, id_paciente, id_medico, fecha, motivo) {
+        const nuevoPaciente = prompt('Nuevo ID paciente:', id_paciente);
+        const nuevoMedico = prompt('Nuevo ID médico:', id_medico);
+        const nuevaFecha = prompt('Nueva fecha:', fecha);
+        const nuevoMotivo = prompt('Nuevo motivo:', motivo);
+        if (nuevoPaciente && nuevoMedico && nuevaFecha && nuevoMotivo) {
+            fetch(`${API}/citas/${id}`, {
+                method: 'PUT',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ id_paciente: nuevoPaciente, id_medico: nuevoMedico, fecha: nuevaFecha, motivo: nuevoMotivo })
+            }).then(() => cargarCitas());
+        }
+    }
+</script>
+
+    <h1>Reporte de Citas (Consulta Compleja)</h1>
+    <button onclick="cargarReporteCitas()">Ver reporte de citas</button>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID Cita</th><th>Fecha</th><th>Motivo</th>
+                <th>ID Paciente</th><th>Nombre Paciente</th><th>Correo Paciente</th>
+                <th>ID Médico</th><th>Nombre Médico</th><th>Correo Médico</th>
+                <th>ID Especialidad</th><th>Especialidad</th>
+            </tr>
+        </thead>
+        <tbody id="tabla_reporte_citas"></tbody>
+    </table>
+
+<script>
+    // ...existing code...
+    // CONSULTA COMPLEJA: REPORTE DE CITAS
+    async function cargarReporteCitas() {
+        try {
+            const res = await fetch(`${API}/reporte-citas`);
+            const data = await res.json();
+            const tabla = document.getElementById('tabla_reporte_citas');
+            tabla.innerHTML = '';
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.id_cita}</td><td>${row.fecha}</td><td>${row.motivo}</td>
+                    <td>${row.id_paciente}</td><td>${row.nombre_paciente}</td><td>${row.correo_paciente}</td>
+                    <td>${row.id_medico}</td><td>${row.nombre_medico}</td><td>${row.correo_medico}</td>
+                    <td>${row.id_especialidad || ''}</td><td>${row.nombre_especialidad || ''}</td>
+                `;
+                tabla.appendChild(tr);
+            });
+        } catch (error) {
+            console.log('Error al cargar el reporte de citas', error);
+        }
+    }
+</script>
+
+</body>

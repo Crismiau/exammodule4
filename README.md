@@ -1,0 +1,161 @@
+# 🏥 CRUD Sito Clinic
+
+Welcome to **CRUD Sito Clinic**! This project is a web application for managing patients, doctors, specialties, and medical appointments, with a Node.js/Express backend and MySQL database. It also includes Python scripts for data normalization and loading.
+
+---
+
+## 📦 Project Structure
+
+```
+crudsitoclinic/
+├── csv/                  # CSV and Excel files for data loading
+├── crudsitoclinic.sql    # SQL script to create the database and tables
+├── data.js               # JS script for data loading
+├── db.js                 # MySQL database connection
+├── index.html            # Main web interface
+├── normalizacion.py      # Python script for data normalization
+├── package.json          # Node.js dependencies
+├── server.js             # Express server (REST API)
+├── style.css             # CSS styles
+└── ...
+```
+
+---
+
+## 🚀 Step-by-Step Installation (with error handling)
+
+### 1️⃣ Install Node.js and npm
+- Download Node.js from [nodejs.org](https://nodejs.org/). The installer includes npm.
+- Verify installation:
+```bash
+node -v
+npm -v
+```
+If you see an error, check your PATH or reinstall Node.js.
+
+### 2️⃣ Install Python and pip
+- Download Python from [python.org](https://www.python.org/downloads/).
+- Make sure to check "Add Python to PATH" during installation.
+- Verify installation:
+```bash
+python --version  # or python3 --version
+pip --version     # or pip3 --version
+```
+If pip is not installed, follow the [official guide](https://pip.pypa.io/en/stable/installation/).
+
+### 3️⃣ Install MySQL Server
+- Download and install MySQL from [dev.mysql.com](https://dev.mysql.com/downloads/installer/).
+- During installation, note your username and password.
+- Verify installation:
+```bash
+mysql --version
+```
+If you have issues, check MySQL services or consult the official documentation.
+
+### 4️⃣ Clone the repository
+```bash
+git clone <REPO_URL>
+cd crudsitoclinic
+```
+If git is not installed, download it from [git-scm.com](https://git-scm.com/).
+
+### 5️⃣ Install Node.js dependencies
+```bash
+npm install
+```
+If you see permission errors, run with `sudo` (Linux/macOS) or as administrator (Windows).
+
+### 6️⃣ Set up the MySQL database
+- Create the database and tables:
+```bash
+mysql -u your_user -p < crudsitoclinic.sql
+```
+If you see an access error, check your username/password or privileges.
+- Edit `db.js` and set your MySQL credentials:
+```js
+// db.js
+module.exports = mysql.createConnection({
+  host: 'localhost',
+  user: 'YOUR_USER',
+  password: 'YOUR_PASSWORD',
+  database: 'crudsitoclinic'
+});
+```
+
+### 7️⃣ Create and activate the Python virtual environment
+```bash
+python3 -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+If you see an error, make sure you have permissions and python is in your PATH.
+
+### 8️⃣ Install Python dependencies
+```bash
+pip install -r requirements.txt
+```
+If you see compilation errors, upgrade pip: `pip install --upgrade pip`.
+
+### 9️⃣ Run the normalization script (optional)
+```bash
+python normalizacion.py
+```
+If you get module errors, check requirements.txt or install manually with pip.
+
+### 🔟 Start the Node.js server
+```bash
+npm start
+# or
+node server.js
+```
+If you see a port error, change the port in `server.js` and in the frontend.
+
+### 1️⃣1️⃣ Open the app in your browser
+```
+http://localhost:3000
+```
+If it doesn't load, check that the server is running and there are no errors in the terminal.
+
+---
+
+## 🖥️ Features
+- CRUD for patients, doctors, specialties, and appointments
+- Complex appointment query with JOINs
+- Data loading and normalization from CSV/Excel files
+- Simple and centered web interface
+
+---
+
+## 🐍 Python Scripts
+- `normalizacion.py`: Normalizes and prepares data for the database.
+- Run inside the activated virtual environment.
+
+---
+
+## 🛠️ Troubleshooting
+- If you have MySQL connection issues, check credentials in `db.js`.
+- If a Python package is missing, install it with `pip install package_name`.
+- If a port is busy, change it in `server.js` and in the frontend URLs.
+
+---
+
+## 📄 License
+MIT
+
+---
+
+## 👨‍💻 Author
+- Developed by Cristian
+
+---
+
+## ✨ Contributions welcome!
+Have ideas or improvements? Fork and send your PR!
+
+---
+
+## 📬 Contact
+For questions or support, open an issue or contact: your.email@domain.com
+
+---
+
+Thanks for using CRUD Sito Clinic! 🩺
