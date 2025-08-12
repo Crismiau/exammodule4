@@ -1,4 +1,4 @@
-# 🏥 Exportsoft
+# ♣️ Exportsoft
 
 Welcome to **exportSoft**! This project is a web application for managing transations, invoces, and clients, with a Node.js/Express backend and MySQL database. It also includes Python scripts for data normalization and loading.
 
