@@ -1,0 +1,195 @@
+{
+	"info": {
+		"_postman_id": "20b3921e-261c-43ea-beb7-26c2bde80e9d",
+		"name": "Exam Module",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46350579"
+	},
+	"item": [
+		{
+			"name": "getClients",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre_sala\": \"miau\",\n    \"capacidad\" : 12,\n    \"id_responsable\" : 1\n\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/clients",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"clients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "postClients",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"José\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"Avenido 3232a\",\n    \"phone_number\": 2323231312\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/clients",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"clients"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteClients",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"José\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"Avenido 3232a\",\n    \"phone_number\": 2323231312\n\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/clients/106",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"clients",
+						"106"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "putClients",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"pepe\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"pepe calle232  avenida232 3232a\",\n    \"phone_number\": 222323231312\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/clients/105",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"clients",
+						"105"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "firstQuery(TotalPaid)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"José\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"Avenido 3232a\",\n    \"phone_number\": 2323231312\n\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/totalpaid",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"totalpaid"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SecondQuery(InvoicesOutstanding)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"José\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"Avenido 3232a\",\n    \"phone_number\": 2323231312\n\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/invoicesoutstanding",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"invoicesoutstanding"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ThreeQuery(PlataformByNequi)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"client_name\": \"José\",\n    \"email\" : \"joseee@gmail.com\",\n    \"identify_document\": 23232323,\n    \"adress\" : \"Avenido 3232a\",\n    \"phone_number\": 2323231312\n\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/transactionbyplataform",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"transactionbyplataform"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

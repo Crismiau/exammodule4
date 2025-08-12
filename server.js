@@ -2,172 +2,169 @@ const express = require('express');
 const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const connection = require('./db');
 
 const app = express();
 app.use(cors())
 app.use(bodyParser.json())
 
-connection = require('./db');
+
+// CRUD clients
+app.get('/clients', (req, res) => {
+    connection.query('SELECT * FROM clients', (error, result) => {
+        if (error){
+            console.log("A error appere", error)
+        };
+        res.json(result);
+    });
+});
+
+app.post('/clients', (req, res) => {
+    const { client_name, email, identify_document, adress,   } = req.body;
+    connection.query('INSERT INTO clients (client_name, email, identify_document, adress, phone_number) VALUES (?, ?, ?, ?, ?)', [client_name, email, identify_document, adress, phone_number], (error, result) => {
+        if (error) throw error;
+        res.json({ mensaje: "Client added correctly!", id_client: result.insertId });
+    });
+});
 
 
-// CRUD Pacientes
-app.get('/pacientes', (req, res) => {
-    connection.query('SELECT * FROM pacientes', (error, result) => {
+app.put('/clients/:id_client', (req, res) => {
+    const { id_client } = req.params;
+    const { client_name, email, identify_document, adress, phone_number} = req.body;
+    connection.query('UPDATE clients SET client_name = ?, email = ?, identify_document = ?, adress = ?, phone_number = ? WHERE id_client = ?',  [client_name, email, identify_document, adress, phone_number, id_client], (error, result) => {        
+        if (error) {
+            console.log("ocurrio un erroooooor",error)
+        }
+        res.json({ mensaje: "client changed correctly!" });
+        
+    });
+});
+
+app.delete('/clients/:id_client', (req, res) => {
+    const { id_client } = req.params;
+    connection.query('DELETE FROM clients WHERE id_client = ?', [id_client], (error, result) => {
+        if (error) throw error;
+        res.json({ mensaje: "client deleted correctly" });
+    });
+});
+
+
+
+
+
+// // CRUD TRANSACTIONS
+
+app.get('/transactions', (req, res) => {
+    connection.query('SELECT * FROM transactions', (error, result) => {
         if (error) throw error;
         res.json(result);
     });
 });
 
-app.post('/pacientes', (req, res) => {
-    const { nombre_paciente, correo } = req.body;
-    connection.query('INSERT INTO pacientes (nombre_paciente, correo) VALUES (?, ?)', [nombre_paciente, correo], (error, result) => {
+app.post('/transactions', (req, res) => {
+    const { id_client, id_invoce, plataform_used, date_time_transaction, type_transaction, amount_transaction, status_transaction} = req.body;
+    connection.query('INSERT INTO transactions ( id_client, id_invoce, plataform_used, date_time_transaction, type_transaction, amount_transaction, status_transaction) VALUES (?, ?, ?, ?, ?, ?, ?)', [ id_client, id_invoce, plataform_used, date_time_transaction, type_transaction, amount_transaction, status_transaction], (error, result) => {
         if (error) throw error;
-        res.json({ mensaje: "Paciente agregado correctamente", id_paciente: result.insertId });
+        res.json({ mensaje: "transation added correctly!", id: result.insertId });
     });
 });
 
-// dspues de pacientes/ colocamos el id del paciente no ":id_paciente"
-app.put('/pacientes/:id_paciente', (req, res) => {
-    const { id_paciente } = req.params;
-    const { nombre_paciente, correo } = req.body;
-    connection.query('UPDATE pacientes SET nombre_paciente = ?, correo = ? WHERE id_paciente = ?', [nombre_paciente, correo, id_paciente], (error, result) => {
+app.put('/transactions/:id_transaction', (req, res) => {
+    const { id_transaction } = req.params;
+    const { id_client, id_invoce, plataform_used, date_time_transaction, type_transaction, amount_transaction, status_transaction } = req.body;
+    connection.query('UPDATE transactions SET id_client = ?, id_invoce = ?, plataform_used = ?, date_time_transaction = ?, type_transaction = ?, amount_transaction = ?, status_transaction = ?', [id_client, id_invoce, plataform_used, date_time_transaction, type_transaction, amount_transaction, status_transaction, id_transaction], (error, result) => {
         if (error) throw error;
-        res.json({ mensaje: "Paciente actualizado correctamente" });
+        res.json({ mensaje: "transaction changed perfectly!" });
     });
 });
 
-app.delete('/pacientes/:id_paciente', (req, res) => {
-    const { id_paciente } = req.params;
-    connection.query('DELETE FROM pacientes WHERE id_paciente = ?', [id_paciente], (error, result) => {
+app.delete('/transactions/:id_transaction', (req, res) => {
+    const { id_transaction } = req.params;
+    connection.query('DELETE FROM transactions WHERE id_transaction = ?', [id_transaction], (error, result) => {
         if (error) throw error;
-        res.json({ mensaje: "Paciente eliminado correctamente" });
+        res.json({ mensaje: "transaction deleted correctly!!!" });
     });
 });
 
-//  // CRUD Especialidades
-// app.get('/especialidades', (req, res) => {
-//     connection.query('SELECT * FROM especialidades', (error, result) => {
-//         if (error) throw error;
-//         res.json(result);
-//     });
-// });
-
-// app.post('/especialidades', (req, res) => {
-//     const { nombre_especialidad } = req.body;
-//     connection.query('INSERT INTO especialidades (nombre_especialidad) VALUES (?)', [nombre_especialidad], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Especialidad agregada correctamente", id_especialidad: result.insertId });
-//     });
-// });
-
-// app.put('/especialidades/:id_especialidad', (req, res) => {
-//     const { id_especialidad } = req.params;
-//     const { nombre_especialidad } = req.body;
-//     connection.query('UPDATE especialidades SET nombre_especialidad = ? WHERE id_especialidad = ?', [nombre_especialidad, id_especialidad], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Especialidad actualizada correctamente" });
-//     });
-// });
-
-// app.delete('/especialidades/:id_especialidad', (req, res) => {
-//     const { id_especialidad } = req.params;
-//     connection.query('DELETE FROM especialidades WHERE id_especialidad = ?', [id_especialidad], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Especialidad eliminada correctamente" });
-//     });
-// });
-
-// // CRUD Medicos
-// app.get('/medicos', (req, res) => {
-//     connection.query('SELECT * FROM medicos', (error, result) => {
-//         if (error) throw error;
-//         res.json(result);
-//     });
-// });
-
-// app.post('/medicos', (req, res) => {
-//     const { nombre_medico, correo } = req.body;
-//     connection.query('INSERT INTO medicos (nombre_medico, correo) VALUES (?, ?)', [nombre_medico, correo], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Médico agregado correctamente", id: result.insertId });
-//     });
-// });
-
-// app.put('/medicos/:id', (req, res) => {
-//     const { id } = req.params;
-//     const { nombre_medico, correo } = req.body;
-//     connection.query('UPDATE medicos SET nombre_medico = ?, correo = ? WHERE id = ?', [nombre_medico, correo, id], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Médico actualizado correctamente" });
-//     });
-// });
-
-// app.delete('/medicos/:id', (req, res) => {
-//     const { id } = req.params;
-//     connection.query('DELETE FROM medicos WHERE id = ?', [id], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Médico eliminado correctamente" });
-//     });
-// });
-
-// // CRUD Citas
-// app.get('/citas', (req, res) => {
-//     connection.query('SELECT * FROM citas', (error, result) => {
-//         if (error) throw error;
-//         res.json(result);
-//     });
-// });
-
-// app.post('/citas', (req, res) => {
-//     const { id_paciente, id_medico, fecha, motivo } = req.body;
-//     connection.query('INSERT INTO citas (id_paciente, id_medico, fecha, motivo) VALUES (?, ?, ?, ?)', [id_paciente, id_medico, fecha, motivo], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Cita agregada correctamente", id: result.insertId });
-//     });
-// });
-
-// app.put('/citas/:id', (req, res) => {
-//     const { id } = req.params;
-//     const { id_paciente, id_medico, fecha, motivo } = req.body;
-//     connection.query('UPDATE citas SET id_paciente = ?, id_medico = ?, fecha = ?, motivo = ? WHERE id = ?', [id_paciente, id_medico, fecha, motivo, id], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Cita actualizada correctamente" });
-//     });
-// });
-
-// app.delete('/citas/:id', (req, res) => {
-//     const { id } = req.params;
-//     connection.query('DELETE FROM citas WHERE id = ?', [id], (error, result) => {
-//         if (error) throw error;
-//         res.json({ mensaje: "Cita eliminada correctamente" });
-//     });
-// });
 
 
+// first query of the project:
 
+// Total paid by each customer
+// "As a system administrator, I need to know how much each customer has paid in total so I can track revenue and verify overall balances."
 
-
-
-
-// Consulta compleja: citas con datos de paciente, médico y especialidad
-app.get('/reporte-citas', (req, res) => {
+app.get('/totalpaid', (req, res) => {
     const sql = `
-        SELECT c.id AS id_cita, c.fecha, c.motivo,
-               p.id_paciente, p.nombre_paciente, p.correo AS correo_paciente,
-               m.id AS id_medico, m.nombre_medico, m.correo AS correo_medico,
-               e.id AS id_especialidad, e.nombre_especialidad
-        FROM citas c
-        JOIN pacientes p ON c.id_paciente = p.id_paciente
-        JOIN medicos m ON c.id_medico = m.id
-        LEFT JOIN medico_especialidad me ON m.id = me.id_medico
-        LEFT JOIN especialidades e ON me.id_especialidad = e.id
-        ORDER BY c.fecha DESC
+        SELECT
+        c.client_name AS clientName,
+        i.payed_amount AS totalPayed
+        FROM clients c 
+        JOIN invoces i ON c.id_client = i.id_invoce;
     `;
     connection.query(sql, (error, result) => {
         if (error) throw error;
         res.json(result);
     });
 });
+
+
+
+// second query of the project:
+
+// Outstanding invoices with customer and associated transaction information
+// "As a finance manager, I need to identify invoices that have not yet been fully paid, 
+// along with the customer name and corresponding transaction, to manage collections or follow-up."
+
+app.get('/invoicesoutstanding', (req, res) => {
+    const sql = `
+        SELECT 
+t.status_transaction AS PendingInvoice,
+c.client_name AS ClientName,
+t.id_transaction,
+t.plataform_used,
+t.type_transaction,
+t.amount_transaction
+FROM transactions t
+JOIN clients c ON t.id_client = c.id_client
+WHERE status_transaction ="pendiente";
+    `;
+    connection.query(sql, (error, result) => {
+        if (error) throw error;
+        res.json(result);
+    });
+});
+
+
+
+// three query of the project:
+// List of transactions by plataform
+//"As an analyst, I need to be able to see all transactions made from a specific platform 
+//(such as Nequi or Daviplata), including which client they belong to and which invoice they are paying."
+
+
+
+app.get('/transactionbyplataform', (req, res) => {
+    const sql = `
+        SELECT 
+t.plataform_used,
+c.client_name,
+i.*
+FROM transactions t
+JOIN clients c ON t.id_client = c.id_client
+JOIN invoces i ON t.id_invoce = i.id_invoce
+WHERE plataform_used = "nequi";
+
+    `;
+    connection.query(sql, (error, result) => {
+        if (error) throw error;
+        res.json(result);
+    });
+});
+
+
+// with this function we can open the server to interact
+
+
 
 app.listen(3000, () => {
     console.log('Servididor corriendo en http://localhost:3000');

@@ -3,12 +3,12 @@ const mysql = require('mysql2');
 const connection = mysql.createConnection({
     host: "localhost",
     user: "root",
-    password: "Tequierocleo123*",
-    database: "crudclinic"
+    password: "Qwe.123*",
+    database: "expertsoft"
 });
 
 connection.connect((error) => {
-    if(error) throw error;
+        if(error) throw error;
     console.log("Database conectada");
 });
 

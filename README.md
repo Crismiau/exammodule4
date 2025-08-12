@@ -1,20 +1,21 @@
-# 🏥 CRUD Sito Clinic
+# 🏥 Exportsoft
 
-Welcome to **CRUD Sito Clinic**! This project is a web application for managing patients, doctors, specialties, and medical appointments, with a Node.js/Express backend and MySQL database. It also includes Python scripts for data normalization and loading.
+Welcome to **exportSoft**! This project is a web application for managing transations, invoces, and clients, with a Node.js/Express backend and MySQL database. It also includes Python scripts for data normalization and loading.
 
 ---
 
 ## 📦 Project Structure
 
 ```
-crudsitoclinic/
-├── csv/                  # CSV and Excel files for data loading
-├── crudsitoclinic.sql    # SQL script to create the database and tables
+tupuedescris/
+├── csv/                  # CSV and Excel files for data loading and the script of sql
 ├── data.js               # JS script for data loading
 ├── db.js                 # MySQL database connection
 ├── index.html            # Main web interface
 ├── normalizacion.py      # Python script for data normalization
 ├── package.json          # Node.js dependencies
+├── postman_collection    # colecctions http with postman
+├── requirements.txt      # Commands that you need download 
 ├── server.js             # Express server (REST API)
 ├── style.css             # CSS styles
 └── ...
@@ -22,7 +23,7 @@ crudsitoclinic/
 
 ---
 
-## 🚀 Step-by-Step Installation (with error handling)
+## 🚀 Step-by-Step Installation 
 
 ### 1️⃣ Install Node.js and npm
 - Download Node.js from [nodejs.org](https://nodejs.org/). The installer includes npm.
@@ -126,12 +127,23 @@ You can use [Postman](https://www.postman.com/) to test all API endpoints easily
 2. Start your Node.js server (`npm start` or `node server.js`).
 3. Create a new request in Postman and set the method (GET, POST, PUT, DELETE).
 4. Use the following example endpoints:
-   - `GET    http://localhost:3000/pacientes` (list patients)
-   - `POST   http://localhost:3000/pacientes` (add patient, body: JSON)
-   - `PUT    http://localhost:3000/pacientes/1` (update patient with id 1, body: JSON)
-   - `DELETE http://localhost:3000/pacientes/1` (delete patient with id 1)
-   - ...and similar for `/medicos`, `/especialidades`, `/citas`, `/reporte-citas`
+   - `GET    http://localhost:3000/clients` (list clients)
+   - `POST   http://localhost:3000/clients` (add clients, body: JSON)
+   - `PUT    http://localhost:3000/clients/1` (update clients with id 1, body: JSON)
+   - `DELETE http://localhost:3000/clients/1` (delete clients with id 1)
+   - ...and similar for `/clients`, `/transactions`, `/invoces`, `/totalpaid` , `/invoicesoutstanding`, `transactionbyplataform`
 5. For POST and PUT, set the body to `raw` and select `JSON` format.
+  For example to your body: 
+      {
+    "id_client": 101,
+    "id_invoce": 22,
+    "plataform_used": "nequi",
+    "date_time_transaction": "2024-06-02 10:00:00",
+    "type_transaction": "pago de factura",
+    "amount_transaction": 2323232,
+    "status_transaction": 
+    }
+
 6. Click "Send" and see the response.
 
 This is a great way to test your backend without using the web interface.
@@ -139,11 +151,12 @@ This is a great way to test your backend without using the web interface.
 ---
 
 ## 🖥️ Features
-- CRUD for patients, doctors, specialties, and appointments
+- CRUD for clients you can create a client!
 - Complex appointment query with JOINs
-- Data loading and normalization from CSV/Excel files
+- Data loading and normalization from CSV/Excel files using python and pandas
 - Simple and centered web interface
-
+- Model Entity-Relation
+![er](image.png)
 ---
 
 ## 🐍 Python Scripts
@@ -157,26 +170,11 @@ This is a great way to test your backend without using the web interface.
 - If a Python package is missing, install it with `pip install package_name`.
 - If a port is busy, change it in `server.js` and in the frontend URLs.
 
----
 
-## 📄 License
-MIT
-
----
 
 ## 👨‍💻 Author
-- Developed by Cristian
+- Developed by Cristian, from lovelace, heycristian26@gmail.com
 
 ---
 
-## ✨ Contributions welcome!
-Have ideas or improvements? Fork and send your PR!
-
----
-
-## 📬 Contact
-For questions or support, open an issue or contact: your.email@domain.com
-
----
-
-Thanks for using CRUD Sito Clinic! 🩺
+Thanks for using expertsoft!
